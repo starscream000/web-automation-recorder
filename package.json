@@ -1,0 +1,77 @@
+{
+    "name": "playwright-recorder",
+    "displayName": "Playwright Recorder",
+    "description": "Record browser interactions and generate Playwright scripts",
+    "version": "0.0.1",
+    "engines": {
+        "vscode": "^1.80.0",
+        "node": ">=18.0.0"
+    },
+    "categories": [
+        "Testing"
+    ],
+    "activationEvents": [],
+    "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "playwright-recorder.startRecording",
+                "title": "Playwright: Start Recording"
+            },
+            {
+                "command": "playwright-recorder.stopRecording",
+                "title": "Playwright: Stop Recording"
+            },
+            {
+                "command": "playwright-recorder.generateScript",
+                "title": "Playwright: Generate Script"
+            }
+        ],
+        "menus": {
+            "view/title": [
+                {
+                    "command": "playwright-recorder.startRecording",
+                    "when": "view == playwrightRecorderView",
+                    "group": "navigation"
+                },
+                {
+                    "command": "playwright-recorder.stopRecording",
+                    "when": "view == playwrightRecorderView",
+                    "group": "navigation"
+                }
+            ]
+        },
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "playwright-recorder",
+                    "title": "Playwright Recorder",
+                    "icon": "media/icon.svg"
+                }
+            ]
+        },
+        "views": {
+            "playwright-recorder": [
+                {
+                    "id": "playwrightRecorderView",
+                    "name": "Recording Controls",
+                    "type": "webview"
+                }
+            ]
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "pretest": "npm run compile"
+    },
+    "devDependencies": {
+        "@types/node": "^18.0.0",
+        "@types/vscode": "^1.80.0",
+        "typescript": "^5.0.0"
+    },
+    "dependencies": {
+        "playwright": "^1.40.0"
+    }
+}
